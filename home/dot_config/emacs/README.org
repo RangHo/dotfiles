@@ -316,6 +316,18 @@ Make sure Emacs keeps the history of visited files...
     (savehist-mode +1))
 #+end_src
 
+*** Line Numbers
+Display line numbers for computer codes.
+For regular texts, usually they are more of an annoyance.
+
+#+begin_src emacs-lisp
+  (use-package display-line-numbers
+    :ensure nil
+    :hook (prog-mode)
+    :custom
+    (display-line-numbers-width 3))
+#+end_src
+
 *** Revert Files Automatically
 If files are changed in the background, reflect the latest changes.
 
@@ -467,17 +479,10 @@ Meow is in MELPA, so ~use-package~ should fetch it out of the box.
 #+end_src
 
 *** Line Numbers
-Display line numbers for computer codes.
-For regular texts, usually they are more of an annoyance.
 ~meow-setup-line-number~ makes them relative outside insert state and absolute inside it.
 
 #+begin_src emacs-lisp
-  (use-package display-line-numbers
-    :ensure nil
-    :hook (prog-mode)
-    :custom
-    (display-line-numbers-width 3)
-    :config
+  (with-eval-after-load 'display-line-numbers
     (meow-setup-line-number))
 #+end_src
 

@@ -947,13 +947,19 @@ It doesn't work on WIndows, though.
 *** Git Integration
 ~magit~ is the greatest Git client.
 
+Magit buffers use Meow's motion state, where =k= moves up instead of discarding.
+Discarding moves to =x= (bound to ~magit-delete-thing~, which each section remaps to discard, drop a stash, delete a branch, etc.), and =X= stays as the ~magit-reset~ transient.
+
 #+begin_src emacs-lisp
   (defun rangho--set-fill-column-to-72 ()
     "Set `fill-column' to 72 for git commit messages."
     (setq fill-column 72))
 
   (use-package magit
-    :hook (git-commit-setup . rangho--set-fill-column-to-72))
+    :hook (git-commit-setup . rangho--set-fill-column-to-72)
+    :bind (:map magit-mode-map
+           ("x" . magit-delete-thing)
+           ("X" . magit-reset)))
 #+end_src
 
 ~treemacs~ has ~magit~ integration.

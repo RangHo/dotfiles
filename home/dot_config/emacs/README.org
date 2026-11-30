@@ -619,8 +619,19 @@ These keys select text objects first, so that a command can act on them next.
 #+end_src
 
 *** Editing
+~=~ indents the selection, like Vim's ~=~.
+~meow-indent~ alone falls back to the stale mark when nothing is selected, so with no selection only the current line is indented, like Vim's ~==~.
+
 #+begin_src emacs-lisp
+  (defun rangho-meow-indent ()
+    "Indent the selection, or the current line if nothing is selected."
+    (interactive)
+    (if (region-active-p)
+        (meow-indent)
+      (indent-according-to-mode)))
+
   (meow-normal-define-key
+   '("=" . rangho-meow-indent)
    '("x" . meow-delete)
    '("X" . meow-backward-delete)
    '("d" . meow-kill)

@@ -1099,6 +1099,7 @@ Let's customize that.
 #+begin_src emacs-lisp
   (use-package rangho-modeline
     :ensure nil
+    :after (meow nerd-icons nyan-mode)
     :custom
     (rangho-modeline-lhs-components
      (list
@@ -1108,7 +1109,7 @@ Let's customize that.
     (rangho-modeline-rhs-components
      (list
       #'rangho-modeline-position-component
-      #'rangho-modeline-meow-state-component))
+      #'meow-indicator))
     :config
     (rangho-modeline-mode +1))
 #+end_src
